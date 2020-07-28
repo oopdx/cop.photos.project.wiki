@@ -33,8 +33,8 @@ $ sudo make dev
 
 Deploying to production is a multi-stage process that requires first configuring the host machine with the correct development platform, then constructing the database and, finally, deploying the actual OpenOversight application. An outline of this process is as follows:
 
-I. Configuring the host machine
-II. Configuring the database
-III. Configuring the OpenOversight application
-IV. Launching OpenOversight
-V. Post-deployment configuration
+I. Configuring the host machine  
+II. Configuring the database  
+III. Configuring the OpenOversight application  
+IV. Launching OpenOversight  
+V. Post-deployment configuration  
