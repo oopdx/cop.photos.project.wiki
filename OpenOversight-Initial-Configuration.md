@@ -34,7 +34,23 @@ $ sudo make dev
 Deploying to production is a multi-stage process that requires first configuring the host machine with the correct development platform, then constructing the database and, finally, deploying the actual OpenOversight application. An outline of this process is as follows:
 
 I. Configuring the host machine  
+    A. Install dependencies  
+       - _python, pip, flask, gunicorn, nginx, postgresql_  
+    B. Create application user  
+        1. User must be in sudo group  
+        2. User must have home directory  
 II. Configuring the database  
+    A. Setup database user  
+        - Same name as the application user created in I.B.  
+        - Authenticate against database, not with PAM  
+        - Role must have createdb, createrole, replication  
+    B. Create the database
+        - Set the database user as the owner  
 III. Configuring the OpenOversight application  
+    A. Create deployment directory  
+        - We are using /srv/oopdx/  
+    B. Build and activate the Flask virtual environment  
+        - Virtual environment lives in /srv/oopdx/OpenOversight  
+        1. Note the followning directories (for systemd service; adjust as necessary)  
 IV. Launching OpenOversight  
 V. Post-deployment configuration  
