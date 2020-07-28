@@ -1,5 +1,6 @@
 #Dev Environment Setup
 
+## Prerequisites
 Setting up the dev environment (or resetting the dev environment)
 
 - docker
@@ -10,6 +11,30 @@ Setting up the dev environment (or resetting the dev environment)
 - nginx
 - all additional dependencies can be loaded from the requirements.txt and dev-requirements.txt files, run `pip3 install -r requirements.txt`
 
+## Known Issues
 Once all dependencies have been satisfied, you can try to build the test environment with `make dev`. Some errors that have been encountered in the PDX deployment:
 
-1. You may receive an error about your UID, or some files are missing. The OpenOvervsight app deploys to the container under the UID of the user who runs the make. This might result in problems with permissions for copying some of the app data to the container, or in building the dev environment. There are two workarounds run make dev with sudo ormanually specify UID and copy any missing data.
+- *UID-Related Errors:* The OpenOvervsight app deploys the dev environment to a Docker container under the UID of the user who runs the make. This might result in problems with permissions for copying some of the app data to the container, or in building the dev environment full stop. There are two workarounds: run make `dev with` as root (or with sudo), or manually specify UID and create the missing directory and files. While neither is ideal, using root privileges to build the dev environment has shown to be preferable for reducing time-to-live and preserving integrity between the development and production environments.
+- *Database Errors:* When rebuilding the development environment, `make` will fail if the dev database is already made and populated with the sample data. In order to clear all the data to rebuild the dev environment, including the database, before running `make dev`, you will need to:
+
+```
+# stop the dev environment
+$ sudo make stop
+# clean the filesystem data from the dev environment
+$ sudo make clean
+# and empty the database
+# sudo make clean_all
+#
+# then you can build a fresh dev environment
+$ sudo make dev
+```
+
+# Deployment to Production
+
+Deploying to production is a multi-stage process that requires first configuring the host machine with the correct development platform, then constructing the database and, finally, deploying the actual OpenOversight application. An outline of this process is as follows:
+
+I. Configuring the host machine
+II. Configuring the database
+III. Configuring the OpenOversight application
+IV. Launching OpenOversight
+V. Post-deployment configuration
