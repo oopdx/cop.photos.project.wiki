@@ -54,3 +54,46 @@ III. Configuring the OpenOversight application
 <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>1. Note the followning directories (for systemd service; adjust as necessary)  
 IV. Launching OpenOversight  
 V. Post-deployment configuration  
+
+## Configure the host
+
+### Install required software, libraries, and frameworks
+
+At a minimum, your host machine will need to have [nginx](https://nginx.org), [Python >=3.6](https://www.python.org), [Pip3](https://pip.pypa.io/), and [PostgreSQL](https://www.postgresql.org).
+
+> #### A Note About Python 3.8
+> Python 3.8 currently has a compatibility error with SQLAlchemy and will cause problems with OpenOversight.
+> This is a known issue and a solution is being sought.
+
+### Create a user for OpenOversight
+
+Creating a system user for OpenOversight allows us to run the application without needing to escalate privileges. Because the service opens a door, however obfuscated to the outside world, to system-level services, it is essential for ensuring security that the application not run with administrative or superuser privileges. This account will also be used as the service account in PostgreSQL that the application will use to communicate with the database. Database user creation is covered in more detail later.
+
+Your OOPDX user should have a home directory and be added to the sudo group (for application maintenance, etc.). There should also be a pdx group in the system that your user will need to be added to. Creating a system user does not create and add them to this group. The pdx group will need to be created before the user can be added to it, and it cannot be a system group as you will want to add all users involved in the OOPDX development and deployment to it.
+
+```
+$ sudo addgroup pdx 
+$ sudo adduser --system --home /home/pdx pdx
+$ sudo usermod -aG sudo,pdx pdx
+```
+
+## Configure the PostgreSQL database
+
+You'll need to create an account on your PostgreSQL server for the application to use. This will need to be a privileged account, and will need LOGIN, CREATEROLE, CREATEDB, and REPLICATION. Set a password, too.
+
+> This account should be given the same username that you gave the system user previously for later configuration of MD5 authentication. For now, we will use SQL pass authentication. This can be changed in the PostgreSQL config file later; see the documentation for PostgreSQL.
+
+Once the database user is created, a database for the application will need to be created and this user will need to be given ownership of the database.
+
+```
+psql=# CREATE ROLE pdx LOGIN CREATEROLE CREATEDB REPLICATION PASSWORD 'yourpasswordstringgoeshere';
+psql=# CREATE DATABASE openoversight-pdx OWNER pdx;
+```
+
+## Configure the OpenOversight application
+
+### Set the environment variables
+
+#### Required environment variables
+
+#### Optional environment variables
