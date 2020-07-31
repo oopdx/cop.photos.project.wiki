@@ -55,6 +55,7 @@ III. Configuring the OpenOversight application
         1. Note the followning directories (for systemd service; adjust as necessary)  
 IV. Launching OpenOversight  
 V. Post-deployment configuration  
+```
 
 ## Configure the host
 
