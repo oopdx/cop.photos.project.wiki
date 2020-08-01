@@ -94,8 +94,61 @@ psql=# CREATE DATABASE openoversight-pdx OWNER pdx;
 
 ## Configure the OpenOversight application
 
+The OpenOversight application will need to be configured before it can function in a production environment.
+
 ### Set the environment variables
+
+Configuration of the OpenOversight environment is done primarily with environment variables, which can be set in the file `%OPENOVERSIGHT_REPO_ROOT%\OpenOversight\.env`. Many of these variables are self explanatory but details for each follow for clarity.
 
 #### Required environment variables
 
+These environment variables are required. If they aren't defined, the best case scenario is a lack of functionality. More likely, the application will simply fail to run. The required environment variables are:
+
+SECRET_KEY
+: This key can be any combination of alphanumeric characters without spaces or special symbols, and should be set before deploying to production.
+
+AWS_ACCESS_KEY_ID
+: lorem ipsum
+
+AWS_SECRET_ACCESS_KEY
+: lorem ipsum
+
+AWS_DEFAULT_REGION
+: lorem ipsum
+
+S3_BUCKET_NAME
+: lorem ipsum
+
+SQLALCHEMY_DATABASE_URI
+: lorem ipsum
+
 #### Optional environment variables
+
+There are some additional environment variables that can be set for extended configuration. Most of these will not affect any functionality of the application (with the exception of the SMTP mail server settings; without these values set, the application will be unable to send mail for, eg., user account registration).
+
+MAIL_SERVER
+: lorem ipsum
+
+MAIL_PORT
+: lorem ipsum
+
+MAIL_USE_TLS
+: lorem ipsum
+
+MAIL_USERNAME
+: lorem ipsum
+
+MAIL_PASSWORD
+: lorem ipsum
+
+OO_MAIL_SUBJECT_PREFIX
+: lorem ipsum
+
+OO_MAIL_SENDER
+: lorem ipsum
+
+OFFICERS_PER_PAGE
+: lorem ipsum
+
+USERS_PER_PAGE
+: lorem ipsum
