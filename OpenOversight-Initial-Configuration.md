@@ -17,7 +17,7 @@ Once all dependencies have been satisfied, you can try to build the test environ
 - *UID-Related Errors:* The OpenOvervsight app deploys the dev environment to a Docker container under the UID of the user who runs the make. This might result in problems with permissions for copying some of the app data to the container, or in building the dev environment full stop. There are two workarounds: run make `dev with` as root (or with sudo), or manually specify UID and create the missing directory and files. While neither is ideal, using root privileges to build the dev environment has shown to be preferable for reducing time-to-live and preserving integrity between the development and production environments.
 - *Database Errors:* When rebuilding the development environment, `make` will fail if the dev database is already made and populated with the sample data. In order to clear all the data to rebuild the dev environment, including the database, before running `make dev`, you will need to:
 
-```
+```sh
 # stop the dev environment
 $ sudo make stop
 # clean the filesystem data from the dev environment
@@ -28,6 +28,8 @@ $ sudo make clean
 # then you can build a fresh dev environment
 $ sudo make dev
 ```
+
+The database is tied to the CSRF token. Changing the token will break the connection with the database and it will need to be rebuilt in a new environment initiated with the new token. Storing a copy of the token whe the database gets backed up is a good idea.
 
 # Deployment to Production
 
